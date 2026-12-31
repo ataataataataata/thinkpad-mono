@@ -1,0 +1,217 @@
+// Second session next to GNOME. Palette comes from Focus DESIGN.md tokens.
+input {
+    keyboard {
+        xkb { layout "us,tr"; options "grp:alt_shift_toggle"; }
+    }
+    touchpad {
+        tap
+        natural-scroll
+        dwt
+    }
+}
+
+// External monitor sits to the LEFT of the laptop. Bottom edges line up
+// (laptop is 960 tall in logical pixels, external is 1080), so y=120 for the laptop.
+output "HDMI-A-1" {
+    mode "1920x1080@99.930"
+    position x=0 y=0
+}
+
+output "eDP-1" {
+    scale 1.25
+    position x=1920 y=120
+}
+
+layout {
+    gaps 12
+    center-focused-column "never"
+    preset-column-widths {
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+    // New windows open at half width, so two side by side are equal without any resizing.
+    default-column-width { proportion 0.5; }
+    focus-ring {
+        width 2
+        active-color "#5e5e5e"
+        inactive-color "#222222"
+    }
+    border { off; }
+}
+
+// Black pointer with a thin white edge (package: bibata-cursor-theme).
+cursor {
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 24
+}
+
+// Later, when the keybinds feel natural: uncomment to hide the mouse pointer while typing / idle.
+// (merge into the cursor block above)
+// cursor {
+//     hide-when-typing
+//     hide-after-inactive-ms 1500
+// }
+
+// English UI everywhere. LC_ALL also overrides the Turkish LC_* values from /etc/locale.conf.
+environment {
+    LANG "en_US.UTF-8"
+    LC_ALL "en_US.UTF-8"
+}
+
+prefer-no-csd
+screenshot-path "~/Resimler/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+hotkey-overlay { skip-at-startup; }
+animations { off; }
+
+spawn-at-startup "waybar"
+// Low battery notifications.
+spawn-at-startup "/home/ata/.config/niri/scripts/battery-warn.sh"
+spawn-at-startup "swaync"
+spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/ata/.config/niri/wallpaper.png"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+
+// Lock after 10 min idle, screen off after 15. Also lock before suspend.
+// Video players and browsers inhibit idle on their own, so lectures keep playing.
+// Autologin skips the GDM screen, so lock right away: the themed lock screen is the only login.
+spawn-at-startup "/home/ata/.config/niri/scripts/lock.sh"
+spawn-at-startup "swayidle" "-w" \
+    "timeout" "600" "/home/ata/.config/niri/scripts/lock.sh" \
+    "timeout" "900" "niri msg action power-off-monitors" \
+    "resume" "niri msg action power-on-monitors" \
+    "before-sleep" "/home/ata/.config/niri/scripts/lock.sh"
+
+// Night light is off. To turn it back on, remove the "//" below (or use "Night light on/off" in Mod+Space).
+// spawn-at-startup "wlsunset" "-S" "07:00" "-s" "19:30" "-t" "4500" "-T" "6500"
+
+// Same sharp corner on every window, matching the bar, launcher and notifications.
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id="float-tui"
+    open-floating true
+    default-column-width { fixed 720; }
+    default-window-height { fixed 440; }
+}
+
+// Focus timer: opened from the bar, sits right under it.
+window-rule {
+    match app-id="focus-popup"
+    open-floating true
+    default-column-width { fixed 620; }
+    default-window-height { fixed 420; }
+    default-floating-position x=0 y=4 relative-to="top"
+}
+
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Menus and apps. focus-or-run: jump to the app if it is open, start it if not.
+    Mod+Space hotkey-overlay-title="Command menu" { spawn "/home/ata/.config/niri/scripts/menu.sh"; }
+    Mod+Slash hotkey-overlay-title="Window switcher" { spawn "/home/ata/.config/niri/scripts/windows.py"; }
+    Mod+B hotkey-overlay-title="Browser" { spawn "/home/ata/.config/niri/scripts/focus-or-run.py" "brave-browser" "brave"; }
+    Mod+E hotkey-overlay-title="Files" { spawn "/home/ata/.config/niri/scripts/focus-or-run.py" "org.gnome.Nautilus" "nautilus"; }
+    Mod+Alt+M hotkey-overlay-title="Music (Spotify)" { spawn "/home/ata/.config/niri/scripts/focus-or-run.py" "Spotify" "spotify-launcher"; }
+
+    Mod+Return { spawn "alacritty"; }
+    Mod+D { spawn "fuzzel"; }
+    Mod+Q { close-window; }
+    Mod+Shift+E { spawn "/home/ata/.config/niri/scripts/confirm.sh" "Log out"; }
+    Mod+Alt+L { spawn "/home/ata/.config/niri/scripts/lock.sh"; }
+
+    Mod+H { focus-column-left; }
+    Mod+L { focus-column-right; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+
+    // Arrow keys do the same as H/J/K/L
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Down { focus-window-down; }
+    Mod+Up { focus-window-up; }
+    Mod+Home { focus-column-first; }
+    Mod+End { focus-column-last; }
+
+    // Window size and state
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+C { center-column; }
+    Mod+R { switch-preset-column-width; }
+    Mod+Alt+R hotkey-overlay-title="Equal column widths" { spawn "/home/ata/.config/niri/scripts/equalize.py"; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+    Mod+V { toggle-window-floating; }
+    Mod+Print hotkey-overlay-title="Record screen (toggle)" { spawn "/home/ata/.config/niri/scripts/record.sh"; }
+
+    // Stack windows into one column and take them out again
+    Mod+Comma { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+    Mod+W { toggle-column-tabbed-display; }
+
+    // Niri's stock keys, kept as shipped so they work the same on any Niri setup.
+    Mod+Shift+H { focus-monitor-left; }
+    Mod+Shift+J { focus-monitor-down; }
+    Mod+Shift+K { focus-monitor-up; }
+    Mod+Shift+L { focus-monitor-right; }
+    Mod+Shift+Left { focus-monitor-left; }
+    Mod+Shift+Down { focus-monitor-down; }
+    Mod+Shift+Up { focus-monitor-up; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+J { move-window-down; }
+    Mod+Ctrl+K { move-window-up; }
+    Mod+Ctrl+L { move-column-right; }
+    Mod+Ctrl+Shift+H { move-column-to-monitor-left; }
+    Mod+Ctrl+Shift+J { move-column-to-monitor-down; }
+    Mod+Ctrl+Shift+K { move-column-to-monitor-up; }
+    Mod+Ctrl+Shift+L { move-column-to-monitor-right; }
+    Mod+M { maximize-window-to-edges; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+
+    // Workspaces and monitors
+    Mod+O { toggle-overview; }
+    Mod+Tab { focus-workspace-previous; }
+
+    // Mouse: Mod + wheel moves between columns and workspaces
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Mod+Shift+WheelScrollDown { focus-column-right; }
+    Mod+Shift+WheelScrollUp { focus-column-left; }
+
+    Print { screenshot; }
+    Mod+Shift+S { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "/home/ata/.config/niri/scripts/osd.sh" "vol" "up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "/home/ata/.config/niri/scripts/osd.sh" "vol" "down"; }
+    XF86AudioMute allow-when-locked=true { spawn "/home/ata/.config/niri/scripts/osd.sh" "vol" "mute"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "/home/ata/.config/niri/scripts/osd.sh" "mic" "mute"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "/home/ata/.config/niri/scripts/osd.sh" "bright" "up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "/home/ata/.config/niri/scripts/osd.sh" "bright" "down"; }
+}
+
+// The overview (Mod+O) is gray by default: use the desktop color instead.
+overview {
+    backdrop-color "#0a0a0a"
+}

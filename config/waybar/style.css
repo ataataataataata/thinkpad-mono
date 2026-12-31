@@ -1,0 +1,23 @@
+* { font-family: "JetBrainsMono Nerd Font Propo"; font-feature-settings: "tnum"; font-size: 13px; border: none; border-radius: 0; box-shadow: none; min-height: 0; }
+window#waybar { background: #0a0a0a; color: #a1a1a1; border-radius: 0; }
+#workspaces button { color: #808080; margin: 3px 2px; padding: 0 9px; background: transparent; }
+#workspaces button:hover { background: #181818; color: #c4c4c4; }
+#workspaces button.active { color: #c8c8c8; background: #181818; }
+#clock { color: #c4c4c4; }
+#language, #pulseaudio, #bluetooth, #network, #power-profiles-daemon, #battery, #custom-power { padding: 0 12px; }
+#power-profiles-daemon { color: #808080; }
+#power-profiles-daemon.performance { color: #c4c4c4; }
+#pulseaudio.muted { color: #808080; }
+#network.disconnected { color: #d9b87a; }
+#battery.warning { color: #d9b87a; }
+#battery.critical { color: #cfa57a; }
+#bluetooth.off, #bluetooth.disabled { color: #808080; }
+#custom-power { color: #808080; }
+#custom-power:hover { color: #cfa57a; }
+
+#language { color: #808080; }
+#custom-focus { padding: 0 12px; color: #95b89a; }
+
+/* Tooltips: the same box as the launcher and notifications. */
+tooltip { background: #111111; border: 1px solid #2a2a2a; border-radius: 0; }
+tooltip label { color: #c4c4c4; padding: 2px 4px; }

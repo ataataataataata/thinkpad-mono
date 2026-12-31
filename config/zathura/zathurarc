@@ -1,0 +1,43 @@
+# Focus palette. Plain, keyboard-first PDF reader.
+set font "JetBrainsMono Nerd Font 11"
+set default-bg "#0a0a0a"
+set default-fg "#c4c4c4"
+set statusbar-bg "#0a0a0a"
+set statusbar-fg "#a1a1a1"
+set inputbar-bg "#0a0a0a"
+set inputbar-fg "#c4c4c4"
+set notification-bg "#111111"
+set notification-fg "#c4c4c4"
+set notification-error-bg "#111111"
+set notification-error-fg "#cfa57a"
+set notification-warning-bg "#111111"
+set notification-warning-fg "#d9b87a"
+set completion-bg "#111111"
+set completion-fg "#a1a1a1"
+set completion-group-bg "#0a0a0a"
+set completion-group-fg "#808080"
+set completion-highlight-bg "#181818"
+set completion-highlight-fg "#c4c4c4"
+set index-bg "#0a0a0a"
+set index-fg "#a1a1a1"
+set index-active-bg "#181818"
+set index-active-fg "#c4c4c4"
+set highlight-color "#d9b87a66"
+set highlight-active-color "#d9b87a99"
+set highlight-fg "#d9b87a"
+
+# Pages open in the theme grays, so slides do not bring their own colors.
+# Ctrl+R shows the page as the author made it.
+set recolor true
+set recolor-lightcolor "#0a0a0a"
+set recolor-darkcolor "#c4c4c4"
+set recolor-keephue false
+set statusbar-basename true
+set statusbar-h-padding 12
+set statusbar-v-padding 6
+
+set guioptions "s"                 # status bar only, no scrollbar
+set selection-clipboard clipboard  # selected text goes to the system clipboard
+set window-title-basename true
+set adjust-open "width"            # open fitted to the window width
+set scroll-page-aware true

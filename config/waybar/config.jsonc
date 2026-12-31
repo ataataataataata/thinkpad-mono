@@ -1,0 +1,99 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 0,
+  "modules-left": [
+    "niri/workspaces"
+  ],
+  "modules-center": [
+    "clock",
+    "custom/focus"
+  ],
+  "modules-right": [
+    "niri/language",
+    "pulseaudio",
+    "bluetooth",
+    "network",
+    "power-profiles-daemon",
+    "battery",
+    "custom/power"
+  ],
+  "niri/language": {
+    "format": "{short}"
+  },
+  "niri/workspaces": {
+    "format": "{index}"
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%A, %d %B %Y}"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}",
+    "format-muted": "\uf026 mute",
+    "format-icons": {
+      "default": [
+        "\uf027",
+        "\uf027",
+        "\uf028"
+      ]
+    },
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol"
+  },
+  "network": {
+    "format-wifi": "\uf1eb",
+    "format-ethernet": "\uf6ff",
+    "format-disconnected": "offline",
+    "tooltip-format-wifi": "{essid} {signalStrength}%",
+    "on-click": "/home/ata/.config/niri/scripts/tui.sh nmtui"
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power mode: {profile}\nClick to switch",
+    "format-icons": {
+      "performance": "max",
+      "balanced": "bal",
+      "power-saver": "eco",
+      "default": "bal"
+    }
+  },
+  "battery": {
+    "format": "{icon} {capacity}",
+    "format-charging": "\uf0e7 {capacity}",
+    "format-icons": [
+      "\uf244",
+      "\uf243",
+      "\uf242",
+      "\uf241",
+      "\uf240"
+    ],
+    "states": {
+      "warning": 25,
+      "critical": 10
+    }
+  },
+  "bluetooth": {
+    "format": "\uf293",
+    "format-off": "\uf294",
+    "format-disabled": "\uf294",
+    "format-connected": "\uf293 {num_connections}",
+    "tooltip-format": "{status}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "/home/ata/.config/niri/scripts/tui.sh bluetui",
+    "on-click-right": "rfkill toggle bluetooth"
+  },
+  "custom/focus": {
+    "exec": "flock -w 0.3 ~/.local/share/focus/screen.lock true && ~/.local/bin/focus status | grep -v '^no timer'",
+    "interval": 1,
+    "tooltip": false,
+    "on-click": "~/.config/waybar/focus-popup.sh"
+  },
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/power-menu.sh"
+  }
+}

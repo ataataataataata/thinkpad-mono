@@ -1,0 +1,66 @@
+#!/usr/bin/python3
+"""A turning ASCII galaxy, the same one as on the boot screen. Quit with q, Esc or Ctrl+C."""
+import curses, math, random
+
+RAMP = ".·:-=+*o#%@"
+
+def stars():
+    rng, quarter = random.Random(11), []
+    for _ in range(1500):                                   # one spiral arm
+        r = 0.07 + 0.93 * rng.random() ** 1.15
+        a = 1.7 * math.log(r / 0.07) + rng.gauss(0, 0.17 + 0.10 * (1 - r))
+        quarter.append((r + rng.gauss(0, 0.018), a, 1.0))
+    for _ in range(420):                                    # bright core
+        quarter.append((abs(rng.gauss(0, 0.10)), rng.random() * math.tau, 1.3))
+    for _ in range(500):                                    # faint disc between the arms
+        quarter.append((0.9 * rng.random() ** 0.6, rng.random() * math.tau, 0.35))
+    return [(r, a + q * math.pi / 2, w) for q in range(4) for r, a, w in quarter]
+
+def main(screen):
+    curses.curs_set(0)
+    curses.use_default_colors()
+    shades = [curses.A_NORMAL] * len(RAMP)
+    if curses.COLORS >= 256:                                # gray ramp, dim to bright
+        for i in range(len(RAMP)):
+            curses.init_pair(i + 1, 240 + round(i * 15 / (len(RAMP) - 1)), -1)
+            shades[i] = curses.color_pair(i + 1)
+    screen.timeout(60)
+    disc, turn, sky, size = stars(), 0.0, {}, None
+    while screen.getch() not in (ord("q"), 27):
+        rows, cols = screen.getmaxyx()
+        if size != (rows, cols):
+            size = rows, cols
+            rng = random.Random(5)
+            sky = {(rng.randrange(cols), rng.randrange(rows)) for _ in range(rows * cols // 60)}
+        # fit the tilted disc into the window; terminal cells are about 0.56 as wide as tall
+        radius = min(cols * 0.47, rows * 1.35)
+        dens = {}
+        for r, a, w in disc:
+            x, y = r * math.cos(a - turn), r * math.sin(a - turn) * 0.62
+            x, y = x * 0.969 + y * 0.247, y * 0.969 - x * 0.247
+            cx, cy = cols / 2 + x * radius, rows / 2 + y * radius * 0.56
+            ix, iy = math.floor(cx), math.floor(cy)
+            fx, fy = cx - ix, cy - iy
+            for dx, wx in ((0, 1 - fx), (1, fx)):           # spread over neighbours: no flicker
+                for dy, wy in ((0, 1 - fy), (1, fy)):
+                    c = ix + dx, iy + dy
+                    dens[c] = dens.get(c, 0) + w * wx * wy
+        # smaller windows pack more stars into each cell
+        floor = 0.6 * max(1.0, (52.0 / radius) ** 2)
+        screen.erase()
+        cells = {c: "." for c in sky}
+        shade = {c: 1 for c in sky}
+        for c, v in dens.items():
+            if v >= floor:
+                k = min(len(RAMP) - 1, int(math.log2(v / floor) * 2.0))
+                cells[c], shade[c] = RAMP[k], k
+        for (x, y), ch in cells.items():
+            if 0 <= x < cols and 0 <= y < rows and (x, y) != (cols - 1, rows - 1):
+                screen.addstr(y, x, ch, shades[shade[x, y]])
+        screen.refresh()
+        turn = (turn + 0.022) % math.tau
+
+try:
+    curses.wrapper(main)
+except KeyboardInterrupt:
+    pass

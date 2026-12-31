@@ -1,0 +1,141 @@
+" Small Vim config, no plugins. Mirrors nvim/init.lua.
+set nocompatible
+filetype plugin indent on
+syntax on
+
+set number relativenumber cursorline scrolloff=8 nowrap splitright splitbelow mouse=a
+set ignorecase smartcase incsearch hlsearch
+set tabstop=4 shiftwidth=4 expandtab autoindent backspace=indent,eol,start
+set noswapfile hidden wildmenu wildoptions=pum,fuzzy path+=**
+set laststatus=2 ttimeoutlen=10
+
+" completion pops up while typing
+set autocomplete complete=.,w,b completeopt=menuone,noselect,popup pumheight=10
+inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+
+let mapleader = " "
+nnoremap <leader>w :write<CR>
+nnoremap <leader>q :quit<CR>
+nnoremap <leader>e :Explore<CR>
+nnoremap <leader>f :find<Space>
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" built-in grayscale scheme, on pure black
+set termguicolors background=dark
+function! s:Focus() abort
+  highlight Normal guibg=#0a0a0a guifg=#c4c4c4
+  highlight CursorLine guibg=#111111 cterm=NONE gui=NONE
+  highlight LineNr guifg=#808080
+  highlight Pmenu guibg=#181818 guifg=#c4c4c4
+  highlight PmenuSel guibg=#2a2a2a guifg=#c4c4c4
+  highlight StatusLine guibg=#181818 guifg=#a1a1a1 cterm=NONE gui=NONE
+  highlight StatusLineNC guibg=#111111 guifg=#808080 cterm=NONE gui=NONE
+  highlight Todo guibg=NONE guifg=#c4c4c4 cterm=bold gui=bold
+  highlight Statement guifg=#ffffff cterm=bold gui=bold
+  highlight Keyword guifg=#ffffff cterm=bold gui=bold
+  highlight Conditional guifg=#ffffff cterm=bold gui=bold
+  highlight Repeat guifg=#ffffff cterm=bold gui=bold
+  highlight Label guifg=#ffffff cterm=bold gui=bold
+  highlight Exception guifg=#ffffff cterm=bold gui=bold
+  highlight Function guifg=#e4e4e4 cterm=NONE gui=NONE
+  highlight Identifier guifg=#c6c6c6 cterm=NONE gui=NONE
+  highlight Type guifg=#aaaaaa cterm=NONE gui=NONE
+  highlight StorageClass guifg=#aaaaaa cterm=NONE gui=NONE
+  highlight Structure guifg=#aaaaaa cterm=NONE gui=NONE
+  highlight Typedef guifg=#aaaaaa cterm=NONE gui=NONE
+  highlight Number guifg=#d8d8d8 cterm=NONE gui=NONE
+  highlight Float guifg=#d8d8d8 cterm=NONE gui=NONE
+  highlight Boolean guifg=#d8d8d8 cterm=NONE gui=NONE
+  highlight Constant guifg=#d8d8d8 cterm=NONE gui=NONE
+  highlight String guifg=#8c8c8c cterm=NONE gui=NONE
+  highlight Character guifg=#8c8c8c cterm=NONE gui=NONE
+  highlight PreProc guifg=#777777 cterm=NONE gui=NONE
+  highlight Include guifg=#777777 cterm=NONE gui=NONE
+  highlight Define guifg=#777777 cterm=NONE gui=NONE
+  highlight Macro guifg=#777777 cterm=NONE gui=NONE
+  highlight Operator guifg=#999999 cterm=NONE gui=NONE
+  highlight Delimiter guifg=#999999 cterm=NONE gui=NONE
+  highlight Comment guifg=#8a8a8a cterm=italic gui=italic
+  highlight Special guifg=#b8b8b8
+  highlight Title guifg=#ffffff cterm=bold gui=bold
+endfunction
+autocmd ColorScheme quiet call s:Focus()
+colorscheme quiet
+
+" Start screen (only when vim is opened without a file): recent files and a few keys.
+set shortmess+=I
+set fillchars+=eob:\ 
+function! s:Start() abort
+  if argc() > 0 || bufname('%') != '' || line('$') > 1 || getline(1) != ''
+    return
+  endif
+  let l:recent = filter(map(copy(v:oldfiles), 'fnamemodify(v:val, ":p")'), 'filereadable(v:val) && v:val !~ "COMMIT_EDITMSG"')[0:4]
+  " each row is a list of [text, highlight] pieces
+  let l:rule = [repeat("\u2500", 40), 'StartLine']
+  let l:pad = [repeat(' ', 14), 'StartDim']
+  let l:rows = [[l:pad, ['█ █ █ █▀▄▀█', 'StartTitle']], [l:pad, ['▀▄▀ █ █ ▀ █', 'StartLogo']], [], [l:rule], []]
+  if !empty(l:recent)
+    call add(l:rows, [['recent', 'StartDim']])
+    let l:i = 1
+    for l:f in l:recent
+      let l:dir = fnamemodify(l:f, ':~:h')
+      if strlen(l:dir) > 18
+        let l:dir = '...' . l:dir[-15:]
+      endif
+      call add(l:rows, [['  ' . l:i, 'StartKey'], ['   ' . printf('%-14s', strcharpart(fnamemodify(l:f, ':t'), 0, 22)), 'StartText'], ['  ' . l:dir, 'StartDim']])
+      let l:i += 1
+    endfor
+    call add(l:rows, [])
+  endif
+  call add(l:rows, [['actions', 'StartDim']])
+  for [l:k, l:label] in [['n', 'new file'], ['f', 'find file'], ['e', 'explore'], ['q', 'quit']]
+    call add(l:rows, [['  ' . l:k, 'StartKey'], ['   ' . l:label, 'StartText']])
+  endfor
+  call extend(l:rows, [[], [l:rule], [[fnamemodify(getcwd(), ':~'), 'StartDim']]])
+  highlight StartTitle guifg=#ffffff cterm=bold gui=bold
+  highlight StartKey guifg=#ffffff cterm=bold gui=bold
+  highlight StartText guifg=#b8b8b8
+  highlight StartLogo guifg=#777777
+  highlight StartDim guifg=#8a8a8a
+  highlight StartLine guifg=#2a2a2a
+  let l:left = repeat(' ', max([0, (winwidth(0) - 40) / 2]))
+  let l:top = max([0, (winheight(0) - len(l:rows)) / 2])
+  let l:lines = repeat([''], l:top)
+  let l:first = 0
+  for l:r in l:rows
+    let l:text = join(map(copy(l:r), 'v:val[0]'), '')
+    call add(l:lines, l:text == '' ? '' : l:left . l:text)
+    if !l:first && !empty(l:r) && l:r[0][1] == 'StartKey'
+      let l:first = len(l:lines)
+    endif
+  endfor
+  call setline(1, l:lines)
+  let l:n = l:top
+  for l:r in l:rows
+    let l:n += 1
+    let l:col = strlen(l:left) + 1
+    for [l:piece, l:group] in l:r
+      call matchaddpos(l:group, [[l:n, l:col, strlen(l:piece)]])
+      let l:col += strlen(l:piece)
+    endfor
+  endfor
+  setlocal buftype=nofile bufhidden=wipe noswapfile nomodifiable nonumber norelativenumber nocursorline
+  set laststatus=0 noruler
+  call cursor(l:first, strlen(l:left) + 3)
+  autocmd BufWipeout <buffer> call clearmatches() | set laststatus=2 ruler number relativenumber cursorline
+  nnoremap <buffer><nowait> n :enew<CR>
+  nnoremap <buffer><nowait> i :enew<CR>i
+  nnoremap <buffer><nowait> e :Explore<CR>
+  nnoremap <buffer><nowait> f :enew<CR>:find<Space>
+  nnoremap <buffer><nowait> q :quit<CR>
+  let l:i = 1
+  for l:f in l:recent
+    execute 'nnoremap <buffer><nowait> ' . l:i . ' :edit ' . fnameescape(l:f) . '<CR>'
+    let l:i += 1
+  endfor
+endfunction
+autocmd VimEnter * call s:Start()

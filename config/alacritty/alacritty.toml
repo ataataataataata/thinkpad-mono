@@ -1,0 +1,10 @@
+[general]
+# To go back to the old blue theme, import draftpaper.toml instead.
+import = ["~/.config/alacritty/focus.toml"]
+
+[font]
+normal = { family = "JetBrainsMono Nerd Font" }
+size = 12
+
+[window]
+padding = { x = 14, y = 14 }

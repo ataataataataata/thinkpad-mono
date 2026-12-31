@@ -1,0 +1,36 @@
+# Focus palette (docs/DESIGN.md tokens). Few colors on purpose: black base, one green accent.
+[colors.primary]
+background = "#0a0a0a"
+foreground = "#c4c4c4"
+
+[colors.cursor]
+text = "#0a0a0a"
+cursor = "#c8c8c8"
+
+[colors.selection]
+text = "#c4c4c4"
+background = "#2a2a2a"
+
+[colors.search.matches]
+foreground = "#0a0a0a"
+background = "#d9b87a"
+
+[colors.normal]
+black = "#181818"
+red = "#cfa57a"
+green = "#95b89a"
+yellow = "#d9b87a"
+blue = "#c8c8c8"
+magenta = "#b3a3c9"
+cyan = "#8fbcbb"
+white = "#a1a1a1"
+
+[colors.bright]
+black = "#808080"
+red = "#ddbb95"
+green = "#adcbb1"
+yellow = "#e6cb95"
+blue = "#dddddd"
+magenta = "#c8bbda"
+cyan = "#aad0cf"
+white = "#c4c4c4"

@@ -1,0 +1,43 @@
+/* Spotify's own layout and font, in the desktop's colors (color.ini), with square corners.
+   Kept deliberately small: it should look calm, not like a different app. */
+
+*, *::before, *::after { border-radius: 0 !important; box-shadow: none !important; }
+
+/* panels separated by a thin line, like tiled windows */
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar { border: 1px solid #181818; }
+
+/* no colored gradients behind headers */
+.main-entityHeader-backgroundColor, .main-entityHeader-overlay,
+.main-actionBarBackground-background, .main-home-homeHeader { background: #0a0a0a !important; }
+
+/* filter tags and pressed toolbar buttons: gray, not purple */
+[class*="chip"], [class*="chip"] [class*="__inner"], [class*="chip"] > span { background: #181818 !important; color: #c4c4c4 !important; }
+[aria-label*="ilter"], [aria-label*="ilter"] > span,
+.main-view-container button[aria-expanded="true"] > span,
+.main-view-container button[aria-pressed="true"] > span { background: #222222 !important; color: #c4c4c4 !important; }
+
+/* no ads or promos */
+[data-testid="home-ads-container"], [data-testid="home-ad-card"], [data-testid="embedded-ad-carousel"],
+[data-testid="home-dsa-message-banner"], [data-testid="concert-promo"], [data-testid="upsell-download-app-button"],
+[data-testid="whats-new-feed-button"],
+.main-leaderboardComponent-container, .main-topBar-UpgradeButton { display: none !important; }
+
+/* Home is what you see on start: only your own shortcuts, no feed to scroll. */
+.main-home-content section[data-testid="component-shelf"] { display: none !important; }
+.main-home-content { padding-top: 8vh !important; }
+.view-homeShortcutsGrid-grid {
+  gap: 12px !important; width: min(760px, 100%) !important; margin: 0 auto !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.view-homeShortcutsGrid-grid::before {
+  content: "Your music"; grid-column: 1 / -1;
+  font-size: 22px; font-weight: 700; color: #c4c4c4; margin-bottom: 8px;
+}
+.view-homeShortcutsGrid-shortcut { height: 72px !important; background: #111111 !important; border: 1px solid #222222; }
+.view-homeShortcutsGrid-shortcut:hover { background: #181818 !important; border-color: #2a2a2a; }
+.view-homeShortcutsGrid-imageContainer, .view-homeShortcutsGrid-image { width: 70px !important; height: 70px !important; }
+
+/* less information: no artist/credits side panel, no filter tags or gray fade on home */
+.Root__right-sidebar, [data-testid="control-button-npv"] { display: none !important; }
+[data-testid="home-page"] [class*="homeHeader"], [class*="home-homeHeader"] { display: none !important; }
+[data-testid="home-page"] [class*="background"], .main-home-homeHeader { background: #0a0a0a !important; }

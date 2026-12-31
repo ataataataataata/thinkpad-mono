@@ -1,0 +1,86 @@
+/* Focus: black Firefox interface. Only the browser chrome, never web pages.
+   To undo: delete ~/.config/mozilla/firefox/<profile>/chrome/userChrome.css and restart Firefox. */
+:root {
+  --toolbar-bgcolor: #0a0a0a !important;
+  --toolbar-color: #c4c4c4 !important;
+  --lwt-accent-color: #0a0a0a !important;
+  --lwt-text-color: #c4c4c4 !important;
+  --tab-selected-bgcolor: #181818 !important;
+  --toolbar-field-background-color: #111111 !important;
+  --toolbar-field-focus-background-color: #111111 !important;
+  --toolbar-field-color: #c4c4c4 !important;
+  --toolbar-field-border-color: #222222 !important;
+  --toolbarbutton-icon-fill: #a1a1a1 !important;
+  --arrowpanel-background: #111111 !important;
+  --arrowpanel-color: #c4c4c4 !important;
+  --arrowpanel-border-color: #222222 !important;
+  --sidebar-background-color: #0a0a0a !important;
+  --newtab-background-color: #0a0a0a !important;
+  --tabpanel-background-color: #0a0a0a !important;
+}
+#navigator-toolbox, #titlebar, #TabsToolbar, #nav-bar, #PersonalToolbar {
+  background-color: #0a0a0a !important;
+  border-color: #222222 !important;
+}
+
+/* ---- Simplify: hide buttons you can reach with the keyboard or never use. ---- */
+#sidebar-button,                  /* sidebar toggle (left of Back) */
+#firefox-view-button,             /* Firefox View, first thing in the tab strip */
+#alltabs-button,                  /* "list all tabs" arrow at the end of the tab strip */
+#fxa-toolbar-menu-button,         /* Firefox account avatar */
+#import-button,                   /* "Import bookmarks" nag on the bookmarks bar */
+#translations-button,             /* translate icon inside the address bar */
+#reader-mode-button,              /* reader view icon inside the address bar */
+#tracking-protection-icon-container /* shield icon inside the address bar */
+{ display: none !important; }
+
+/* ---- Same look as the lock screen: square corners, readable mono font. ---- */
+:root {
+  --toolbarbutton-border-radius: 0px !important;
+  --tab-border-radius: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+  --arrowpanel-menuitem-border-radius: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+}
+#navigator-toolbox, menupopup, panel {
+  font-family: "JetBrainsMono Nerd Font", monospace !important;
+  font-size: 13px !important;
+}
+.tab-background, #urlbar-background, .urlbar-background, #searchbar, menupopup, panel {
+  border-radius: 0 !important;
+}
+
+/* ---- Extras inside and next to the address bar. Basic buttons stay. ---- */
+#unified-extensions-button, .unified-extensions-item,
+#urlbar-searchmode-switcher, .searchmode-switcher,
+#star-button-box
+{ display: none !important; }
+
+/* ---- One palette, no blue or purple, nothing rounded: #0a0a0a / #222 / #c4c4c4. ---- */
+:root {
+  --color-accent-primary: #c8c8c8 !important;
+  --color-accent-primary-selected: #c8c8c8 !important;
+  --focus-outline-color: #808080 !important;
+  --focus-outline: 1px solid #808080 !important;
+  --toolbar-field-focus-border-color: #2a2a2a !important;
+  --chrome-content-separator-color: #222222 !important;
+  --tabs-navbar-separator-style: none !important;
+  --border-radius-xsmall: 0px !important;
+  --border-radius-large: 0px !important;
+  --border-radius-xlarge: 0px !important;
+  --button-border-radius: 0px !important;
+  --urlbar-border-radius: 0px !important;
+  --urlbar-inner-border-radius: 0px !important;
+  --urlbar-background-border-radius: 0px !important;
+  --urlbarview-border-radius: 0px !important;
+  --urlbarview-row-border-radius: 0px !important;
+  --urlbar-background-color: #111111 !important;
+  --urlbar-box-background-color: #181818 !important;
+  --urlbarview-background-color: #111111 !important;
+  --urlbarview-background-color-selected: #222222 !important;
+}
+.urlbar-background { border: 1px solid #222222 !important; outline: none !important; box-shadow: none !important; }
+#urlbar[focused] > .urlbar-background { border-color: #808080 !important; }
+.tab-background { box-shadow: none !important; outline: none !important; }
+.tab-background:is([selected], [multiselected]) { background: #181818 !important; border: 1px solid #222222 !important; }

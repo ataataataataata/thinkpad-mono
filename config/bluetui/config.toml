@@ -1,0 +1,2 @@
+# Esc closes the popup, like every other menu here.
+esc_quit = true

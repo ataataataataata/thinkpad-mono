@@ -1,0 +1,12 @@
+// Small Focus-style greeting: no logo, four lines, gray labels.
+{
+  "logo": { "type": "none" },
+  "display": { "separator": "  ", "color": { "keys": "38;2;200;200;200", "output": "38;2;138;138;138" } },
+  "modules": [
+    { "type": "datetime", "key": "date  ", "format": "{day-pretty}.{month-pretty}.{year}  {hour-pretty}:{minute-pretty}" },
+    { "type": "memory", "key": "memory", "format": "{used} / {total}" },
+    { "type": "disk", "key": "disk  ", "folders": "/", "format": "{size-used} / {size-total}" },
+    { "type": "battery", "key": "power ", "format": "{capacity}" },
+    "break"
+  ]
+}

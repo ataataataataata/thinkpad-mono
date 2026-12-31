@@ -1,0 +1,18 @@
+# Near-black screen with a turning ASCII galaxy. The frames are pre-drawn, so booting only swaps images.
+Window.SetBackgroundTopColor(0.039, 0.039, 0.039);
+Window.SetBackgroundBottomColor(0.039, 0.039, 0.039);
+
+count = 48;
+for (i = 0; i < count; i++) galaxy[i] = Image("g" + i + ".png");
+
+sprite = Sprite(galaxy[0]);
+sprite.SetPosition(Math.Int((Window.GetWidth() - galaxy[0].GetWidth()) / 2),
+                   Math.Int((Window.GetHeight() - galaxy[0].GetHeight()) / 2), 1);
+
+# Plymouth refreshes 50 times a second; a new frame every third tick matches the preview's speed.
+tick = 0;
+fun refresh_cb() {
+    global.tick++;
+    global.sprite.SetImage(global.galaxy[Math.Int(global.tick / 3) % global.count]);
+}
+Plymouth.SetRefreshFunction(refresh_cb);

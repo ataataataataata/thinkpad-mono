@@ -1,0 +1,22 @@
+# Focus palette. Black base, light text, no accent color.
+use_nerdfont = false
+notify = false            # no desktop notifications
+
+[theme]
+background = "#0a0a0a"
+primary = "#c4c4c4"
+secondary = "#a1a1a1"
+title = "#c4c4c4"
+playing = "#c4c4c4"
+playing_selected = "#c4c4c4"
+playing_bg = "#0a0a0a"
+highlight = "#c4c4c4"
+highlight_bg = "#181818"
+error = "#cfa57a"
+error_bg = "#0a0a0a"
+statusbar = "#a1a1a1"
+statusbar_progress = "#c4c4c4"
+statusbar_bg = "#0a0a0a"
+cmdline = "#c4c4c4"
+cmdline_bg = "#0a0a0a"
+search_match = "#d9b87a"

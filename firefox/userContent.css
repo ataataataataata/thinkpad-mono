@@ -1,0 +1,5 @@
+/* Focus: the new tab page is just black. */
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+  html, body { background: #0a0a0a !important; }
+  body > * { display: none !important; }
+}

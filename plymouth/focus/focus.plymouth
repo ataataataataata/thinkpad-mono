@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Focus
+Description=Black screen, a small wordmark and one thin progress line
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/focus
+ScriptFile=/usr/share/plymouth/themes/focus/focus.script

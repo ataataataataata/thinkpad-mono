@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Focus",
+  "version": "1.0",
+  "description": "Dark gray browser interface. No accent colors.",
+  "theme": {
+    "colors": {
+      "frame": [10, 10, 10],
+      "frame_inactive": [10, 10, 10],
+      "toolbar": [10, 10, 10],
+      "tab_text": [196, 196, 196],
+      "tab_background_text": [128, 128, 128],
+      "bookmark_text": [196, 196, 196],
+      "toolbar_button_icon": [161, 161, 161],
+      "omnibox_background": [17, 17, 17],
+      "omnibox_text": [196, 196, 196],
+      "ntp_background": [10, 10, 10],
+      "ntp_text": [196, 196, 196],
+      "button_background": [10, 10, 10]
+    }
+  }
+}
